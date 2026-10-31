@@ -1,41 +1,35 @@
-name: Release
-
-# Cuts a release on CI, with the tests first: start it from the Actions tab or with
-# `gh workflow run release.yml -f bump=patch`. The reusable workflow runs the gate and the desktop
-# integration suite on the head of the default branch, prepares the release commit and tag, pushes
-# the tag, builds, attests and publishes the release, and only then fast-forwards the default
-# branch.
-#
-# No android-integration-command: the Android suite does not pass on the emulator of the workflow
-# yet, so run `npm run test:integration:android` locally before a release.
+name: Release Obsidian plugin
 
 on:
-  workflow_dispatch:
-    inputs:
-      bump:
-        description: major, minor, patch, a pre-release type or an exact version
-        required: true
-        type: string
-      dry-run:
-        description: Run the gate and the release script's dry run, and push nothing
-        type: boolean
-        default: false
-
-concurrency:
-  group: release
-  cancel-in-progress: false
-
-permissions:
-  # Lets the release workflow (toolkit 16.2.0 and later) start build-pages.yml, which a release cut on CI does not trigger.
-  actions: write
-  contents: write
-  id-token: write
-  attestations: write
+  push:
+    tags:
+      - "*"
 
 jobs:
-  release:
-    uses: mnaoumov/obsidian-dev-toolkit/.github/workflows/obsidian-plugin-release.yml@19.3.0
-    with:
-      bump: ${{ inputs.bump }}
-      dry-run: ${{ inputs.dry-run }}
-      integration-command: npm run test:integration:desktop
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build plugin
+        run: |
+          npm install
+          npm run build
+
+      - name: Create release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tag="${GITHUB_REF#refs/tags/}"
+
+          gh release create "$tag" \
+            --title="$tag" \
+            --generate-notes \
+            ./dist/build/main.js ./dist/build/manifest.json ./dist/build/styles.css

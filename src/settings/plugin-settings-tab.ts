@@ -36,9 +36,11 @@ import {
 import type { AttachmentPathManager } from '../attachment-location/attachment-path-manager.ts';
 import type { TranslationNode } from '../i18n/translate-fragment.ts';
 import type { OriginalAttachmentNamesComponent } from '../original-attachment-names/original-attachment-names-component.ts';
+import type { Plugin } from '../plugin.ts';
 import type { PluginSettingsComponent } from './plugin-settings-component.ts';
 
 import { NewAttachmentOperation } from '../attachment-saving/new-attachment-operation.ts';
+import { extractBase64ImagesEntireVault } from '../base64-extractor/base64-extractor.ts';
 import {
   CUSTOM_TOKENS_DOCUMENTATION_URL,
   TOKEN_REFERENCE_DOCUMENTATION_URL
@@ -166,6 +168,7 @@ export class PluginSettingsTab extends PluginSettingsTabBase<PluginSettings> {
   private readonly getPluginGateComponent: (this: void) => PluginGateComponent;
   // Kept so this plugin can leave ITSELF out of the plugin picker; the base class does not expose `plugin`.
   private readonly ownPluginId: string;
+  private readonly plugin2: Plugin;
   private readonly pluginSettingsComponent2: PluginSettingsComponent;
 
   public constructor(params: PluginSettingsTabConstructorParams) {
@@ -174,6 +177,7 @@ export class PluginSettingsTab extends PluginSettingsTabBase<PluginSettings> {
     this.getAttachmentPathManager = params.getAttachmentPathManager ?? null;
     this.getOriginalAttachmentNamesComponent = params.getOriginalAttachmentNamesComponent ?? null;
     this.ownPluginId = params.plugin.manifest.id;
+    this.plugin2 = params.plugin as Plugin;
     this.pluginSettingsComponent2 = params.pluginSettingsComponent;
   }
 
@@ -881,6 +885,22 @@ export class PluginSettingsTab extends PluginSettingsTabBase<PluginSettings> {
 
   private getImagesItems(): SettingDefinitionRender[] {
     return [
+      this.settingEx({
+        desc: t(($) => $.pluginSettingsTab.extractBase64Images.description.part1),
+        name: t(($) => $.pluginSettingsTab.extractBase64Images.name),
+        render: (setting) => {
+          setting.addButton((button) => {
+            button
+              .setButtonText(t(($) => $.pluginSettingsTab.extractBase64Images.buttonText))
+              .setCta()
+              .onClick(() => {
+                invokeAsyncSafely(async () => {
+                  await extractBase64ImagesEntireVault(this.plugin2);
+                });
+              });
+          });
+        }
+      }),
       this.settingEx({
         desc: translateFragment(($) => $.pluginSettingsTab.defaultImageSize.description, {
           percentage: codeNode('50%'),
