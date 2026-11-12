@@ -956,6 +956,18 @@ export class PluginSettingsTab extends PluginSettingsTabBase<PluginSettings> {
         }
       }),
       this.settingEx({
+        desc: t(($) => $.pluginSettingsTab.shouldExtractBase64ImagesAutomatically.description),
+        name: t(($) => $.pluginSettingsTab.shouldExtractBase64ImagesAutomatically.name),
+        render: (setting) => {
+          setting.addToggle((toggle) => {
+            this.bind({
+              propertyName: 'shouldExtractBase64ImagesAutomatically',
+              valueComponent: toggle
+            });
+          });
+        }
+      }),
+      this.settingEx({
         desc: translateFragment(($) => $.pluginSettingsTab.defaultImageSize.description, {
           percentage: codeNode('50%'),
           pixels: codeNode('300px')

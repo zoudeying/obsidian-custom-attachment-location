@@ -96,8 +96,8 @@ vi.mock('@obsidian-typings/obsidian-public-latest/implementations', async (impor
 const DEBOUNCE_REVALIDATION_TEST_TIMEOUT_IN_MILLISECONDS = 30_000;
 
 // Every declared row across the inline Core group and the nine sub-pages, guarding against a whole section being dropped when rows are moved between pages.
-// 60 = 58 setting rows + the overlap banner row and the `Quick setup` row that ride at the top.
-const EXPECTED_ROW_COUNT = 60;
+// 61 = 59 setting rows + the overlap banner row and the `Quick setup` row that ride at the top.
+const EXPECTED_ROW_COUNT = 61;
 
 const STRICT_PROXY_TARGET_SYMBOL = Symbol.for('strictProxyTarget');
 
