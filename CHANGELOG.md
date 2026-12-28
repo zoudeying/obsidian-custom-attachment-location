@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 17.7.1
+
+- feat: rebase custom base64 image extraction (manual & automatic) and Windows pasted image naming onto upstream 17.7.0
+- feat: preserve Obsidian 1.12.0 compatibility (`displayLegacy` fallback and `minAppVersion: 1.12.0`)
+- fix(i18n): replace `part<N>` fragment keys with whole-sentence keys to satisfy upstream translation checks
+
 ## 17.7.0
 
 **Your settings may have been reset to their defaults. Please check them.** In earlier versions, if Obsidian could not read this plugin's `data.json` (a very busy vault, or a locked file), the plugin could save its defaults over your settings without telling you.
