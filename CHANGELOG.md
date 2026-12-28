@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 17.7.2
+
+- fix: polyfill `Events` methods (`on`, `off`, `offref`, `trigger`) on `app.plugins` for Obsidian < 1.15 (fixes `TypeError: this.app.plugins.on is not a function` on Obsidian 1.12.7)
+- chore: update plugin name, author, description, and repository links to clearly distinguish this Base64 fork from the official marketplace plugin
+
 ## 17.7.1
 
 - feat: rebase custom base64 image extraction (manual & automatic) and Windows pasted image naming onto upstream 17.7.0

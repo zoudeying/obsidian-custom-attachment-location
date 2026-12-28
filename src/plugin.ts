@@ -6,7 +6,11 @@ import type {
 import type { PluginNoticeComponent } from '@mnaoumov/obsidian-lib/components/plugin-notice-component';
 import type { TranslationsMap } from '@mnaoumov/obsidian-lib/i18n/i18n';
 import type { PluginApiDeclaration } from '@mnaoumov/obsidian-lib/plugin/plugin-api';
-import type { TAbstractFile } from 'obsidian';
+import type {
+  App,
+  EventRef,
+  TAbstractFile
+} from 'obsidian';
 
 import { OpenDemoVaultCommandHandler } from '@mnaoumov/obsidian-lib/command-handlers/open-demo-vault-command-handler';
 import { UndoBulkOperationCommandHandler } from '@mnaoumov/obsidian-lib/command-handlers/undo-bulk-operation-command-handler';
@@ -28,6 +32,7 @@ import { ensureNonNullable } from '@mnaoumov/typescript-lib/type-guards';
 import { ValueWrapper } from '@mnaoumov/typescript-lib/value-wrapper';
 import {
   Component,
+  Events,
   normalizePath
 } from 'obsidian';
 
@@ -104,7 +109,7 @@ import { SidecarAttachmentsComponent } from './sidecars/sidecar-attachments-comp
 import { TokenValidator } from './tokens/token-validator.ts';
 import { createTokenizedStringLanguageComponent } from './tokens/tokenized-string-language.ts';
 
-const GITHUB_REPO = 'mnaoumov/obsidian-custom-attachment-location';
+const GITHUB_REPO = 'zoudeying/obsidian-custom-attachment-location';
 
 export class Plugin extends PluginBase {
   public get abortSignal(): AbortSignal {
@@ -161,6 +166,11 @@ export class Plugin extends PluginBase {
    */
   public collectAttachmentsInAbstractFiles(abstractFiles: TAbstractFile[]): void {
     this.attachmentCollector?.collectAttachmentsInAbstractFiles(abstractFiles);
+  }
+
+  public override async onload(): Promise<void> {
+    ensureAppPluginsEvents(this.app);
+    await super.onload();
   }
 
   protected override createTranslationsMap(): TranslationsMap {
@@ -606,4 +616,37 @@ export class Plugin extends PluginBase {
 
     this.addChild(createTokenizedStringLanguageComponent(this.app));
   }
+}
+
+interface EventsLike {
+  off?: (name: string, callback: (...data: unknown[]) => unknown) => void;
+  offref?: (ref: EventRef) => void;
+  on?: (name: string, callback: (...data: unknown[]) => unknown, ctx?: unknown) => EventRef;
+  trigger?: (name: string, ...data: unknown[]) => void;
+}
+
+/**
+ * Polyfills `Events` methods (`on`, `off`, `offref`, `trigger`) on `app.plugins`
+ * for Obsidian versions older than 1.15 (e.g. 1.12.7) where `app.plugins` is not
+ * an `Events` emitter. No-op on Obsidian 1.15+.
+ *
+ * @param app - The Obsidian app instance.
+ */
+function ensureAppPluginsEvents(app: App): void {
+  const plugins = app.plugins as EventsLike | undefined;
+  if (!plugins || typeof plugins.on === 'function') {
+    return;
+  }
+
+  const emitter = new Events();
+  plugins.on = (name, callback, ctx): EventRef => emitter.on(name, callback, ctx);
+  plugins.off = (name, callback): void => {
+    emitter.off(name, callback);
+  };
+  plugins.offref = (ref): void => {
+    emitter.offref(ref);
+  };
+  plugins.trigger = (name, ...data): void => {
+    emitter.trigger(name, ...data);
+  };
 }

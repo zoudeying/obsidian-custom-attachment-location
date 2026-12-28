@@ -429,7 +429,7 @@ function unpublishProviderApi(): void {
 
 describe('Plugin', () => {
   it('should name its GitHub repository, so the base registers the community commands', () => {
-    expect(castTo<GitHubRepoHost>(Plugin.prototype).getGitHubRepo()).toBe('mnaoumov/obsidian-custom-attachment-location');
+    expect(castTo<GitHubRepoHost>(Plugin.prototype).getGitHubRepo()).toBe('zoudeying/obsidian-custom-attachment-location');
   });
 
   it('should wire up all collaborators on load', async () => {
@@ -839,7 +839,7 @@ describe('Plugin', () => {
     }
     const params = castTo<ReleaseNotesParamsProbe>(call[0]);
     expect(params.manifest).toBe(manifest);
-    expect(params.gitHubRepo).toBe('mnaoumov/obsidian-custom-attachment-location');
+    expect(params.gitHubRepo).toBe('zoudeying/obsidian-custom-attachment-location');
   });
 });
 
