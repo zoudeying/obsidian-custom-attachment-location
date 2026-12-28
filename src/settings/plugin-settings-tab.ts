@@ -940,7 +940,7 @@ export class PluginSettingsTab extends PluginSettingsTabBase<PluginSettings> {
   private getImagesItems(): SettingDefinitionRender[] {
     return [
       this.settingEx({
-        desc: t(($) => $.pluginSettingsTab.extractBase64Images.description.part1),
+        desc: t(($) => $.pluginSettingsTab.extractBase64Images.description),
         name: t(($) => $.pluginSettingsTab.extractBase64Images.name),
         render: (setting) => {
           setting.addButton((button) => {

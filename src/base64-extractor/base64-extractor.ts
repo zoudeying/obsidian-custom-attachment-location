@@ -53,9 +53,9 @@ export async function extractBase64ImagesEntireVault(plugin: Plugin): Promise<vo
     app: plugin.app,
     cancelButtonText: t(($) => $.obsidianLib.buttons.cancel),
     message: createFragment((f) => {
-      f.appendText(t(($) => $.base64Extractor.confirm.part1));
+      f.appendText(t(($) => $.base64Extractor.confirm.intro));
       f.createEl('br');
-      f.appendText(t(($) => $.base64Extractor.confirm.part2));
+      f.appendText(t(($) => $.base64Extractor.confirm.warning));
     }),
     okButtonText: t(($) => $.obsidianLib.buttons.ok),
     title: t(($) => $.commands.extractBase64ImagesEntireVault)
@@ -83,7 +83,7 @@ export async function extractBase64ImagesInAbstractFiles(plugin: Plugin, abstrac
       app: plugin.app,
       cancelButtonText: t(($) => $.obsidianLib.buttons.cancel),
       message: createFragment((f) => {
-        f.appendText(t(($) => $.base64Extractor.confirm.part1));
+        f.appendText(t(($) => $.base64Extractor.confirm.intro));
         f.createEl('br');
         f.createEl('ul', {}, (ul) => {
           for (const abstractFile of abstractFiles) {
@@ -93,7 +93,7 @@ export async function extractBase64ImagesInAbstractFiles(plugin: Plugin, abstrac
           }
         });
         f.createEl('br');
-        f.appendText(t(($) => $.base64Extractor.confirm.part2));
+        f.appendText(t(($) => $.base64Extractor.confirm.warning));
       }),
       okButtonText: t(($) => $.obsidianLib.buttons.ok),
       title: t(($) => $.commands.extractBase64ImagesEntireVault)
@@ -228,7 +228,7 @@ async function extractBase64ImagesInAbstractFilesImpl(
       app: plugin.app,
       cancelButtonText: t(($) => $.obsidianLib.buttons.cancel),
       message: createFragment((f) => {
-        f.appendText(t(($) => $.base64Extractor.confirm.part1));
+        f.appendText(t(($) => $.base64Extractor.confirm.intro));
         f.createEl('br');
         f.createEl('ul', {}, (ul) => {
           for (const abstractFile of abstractFiles) {
@@ -238,7 +238,7 @@ async function extractBase64ImagesInAbstractFilesImpl(
           }
         });
         f.createEl('br');
-        f.appendText(t(($) => $.base64Extractor.confirm.part2));
+        f.appendText(t(($) => $.base64Extractor.confirm.warning));
       }),
       okButtonText: t(($) => $.obsidianLib.buttons.ok),
       title: t(($) => $.commands.extractBase64ImagesEntireVault)

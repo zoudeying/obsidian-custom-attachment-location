@@ -42,8 +42,8 @@ export const defaultTranslations = {
   base64Extractor: {
     autoExtractedNotice: 'Extracted {{count}} base64 image(s) in \'{{noteFileName}}\'.',
     confirm: {
-      part1: 'Do you want to extract base64-encoded images to attachments for all notes in folders recursively?',
-      part2: 'This operation cannot be undone.'
+      intro: 'Do you want to extract base64-encoded images to attachments for all notes in folders recursively?',
+      warning: 'This operation cannot be undone.'
     },
     progressBar: {
       message: 'Extracting base64 images {{iterationString}} - \'{{noteFilePath}}\'.',
@@ -532,9 +532,7 @@ export const defaultTranslations = {
     },
     extractBase64Images: {
       buttonText: 'Extract base64 images',
-      description: {
-        part1: 'Extract all base64-encoded images in the entire vault into physical attachments.'
-      },
+      description: 'Extract all base64-encoded images in the entire vault into physical attachments.',
       name: 'Extract base64 images from vault'
     },
     generatedAttachmentFileName: {
